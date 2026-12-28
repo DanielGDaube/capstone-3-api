@@ -75,4 +75,9 @@ public class ShoppingCartService
 
         return shoppingCartRepository.save(existing);
     }
+
+    public void delete(int userId){
+
+        shoppingCartRepository.deleteByUserId(userId);
+    }
 }
