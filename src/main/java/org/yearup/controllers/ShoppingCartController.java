@@ -1,9 +1,9 @@
 package org.yearup.controllers;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
@@ -12,7 +12,7 @@ import org.yearup.service.UserService;
 import java.security.Principal;
 
 @RestController
-@RequestMapping("/shopping_cart")
+@RequestMapping("/cart")
 @CrossOrigin
 @PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
@@ -21,9 +21,14 @@ public class ShoppingCartController
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
-
+    // Constructor injects shoppingCartService and userService
+    public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService) {
+        this.shoppingCartService = shoppingCartService;
+        this.userService = userService;
+    }
 
     // each method in this controller requires a Principal object as a parameter
+    @GetMapping
     public ShoppingCart getCart(Principal principal)
     {
         // get the currently logged in username
@@ -33,12 +38,16 @@ public class ShoppingCartController
         int userId = user.getId();
 
         // use the shoppingCartService to get all items in the cart and return the cart
-        return null;
+        return shoppingCartService.getByUserId(userId);
     }
 
     // add a POST method to add a product to the cart - the url should be
     // http://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
+//    @PostMapping("/products")
+//    public ResponseEntity<Product> addToCart(@RequestBody Product product){
+//
+//    }
 
 
     // add a PUT method to update an existing product in the cart - the url should be
