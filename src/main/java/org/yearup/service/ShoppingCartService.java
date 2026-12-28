@@ -31,22 +31,39 @@ public class ShoppingCartService
         List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
         Map<Integer, ShoppingCartItem> items = new HashMap<>();
 
-        cartItems.stream()
-                .map(CartItem::getProductId)
-                .collect(Collectors.groupingBy(Function.identity(), Collectors.collectingAndThen(Collectors.counting(), Long::intValue)))
-                .forEach((productId, quantity) -> {
+        cartItems.forEach(cartItem -> {
                     ShoppingCartItem item = new ShoppingCartItem();
 
-                    item.setProduct(productService.getById(productId));
-                    item.setQuantity(quantity);
+                    item.setProduct(productService.getById(cartItem.getProductId()));
+                    item.setQuantity(cartItem.getQuantity());
 
-                    items.put(productId, item);
+                    items.put(cartItem.getProductId(), item);
                 });
+
         ShoppingCart cart = new ShoppingCart();
         cart.setItems(items);
 
         return cart;
     }
 
-    // add additional methods here
+    public CartItem add(int productId, int userId){
+        CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (cartItem != null){
+            int quantity = cartItem.getQuantity() + 1;
+
+            cartItem.setQuantity(quantity);
+        }
+
+        else {
+            cartItem = new CartItem();
+
+            cartItem.setCartItemId(0);
+            cartItem.setProductId(productId);
+            cartItem.setUserId(userId);
+
+        }
+
+        return shoppingCartRepository.save(cartItem);
+    }
 }
