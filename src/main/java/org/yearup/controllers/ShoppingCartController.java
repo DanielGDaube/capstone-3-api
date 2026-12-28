@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.*;
 import org.yearup.service.ProductService;
 import org.yearup.service.ShoppingCartService;
@@ -54,10 +55,22 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(getCart(principal));
     }
 
+    @PutMapping("/products/{productId}")
+    public ResponseEntity<ShoppingCart> updateCartItem(@PathVariable int productId, @RequestBody ShoppingCartItem shoppingCartItem,Principal principal){
+        String userName = principal.getName();
+        ShoppingCart cart = getCart(principal);
 
-    // add a PUT method to update an existing product in the cart - the url should be
-    // http://localhost:8080/cart/products/15  (15 is the productId to be updated)
-    // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        if (productService.getById(productId) == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        if (!cart.contains(productId))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+
+        shoppingCartService.update(shoppingCartItem, userId, productId);
+        return ResponseEntity.status(HttpStatus.OK).body(getCart(principal));
+    }
 
 
     // add a DELETE method to clear all products from the current users cart

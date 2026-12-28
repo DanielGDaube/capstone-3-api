@@ -66,4 +66,13 @@ public class ShoppingCartService
 
         return shoppingCartRepository.save(cartItem);
     }
+
+    public CartItem update(ShoppingCartItem shoppingCartItem, int userId, int productId){
+
+        CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        existing.setQuantity(shoppingCartItem.getQuantity());
+
+        return shoppingCartRepository.save(existing);
+    }
 }
