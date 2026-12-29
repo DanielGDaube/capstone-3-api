@@ -17,14 +17,17 @@ import java.security.Principal;
 @PreAuthorize("isAuthenticated()")
 public class ProfileController {
 
+    // 2 private fields
     private final ProfileService profileService;
     private final UserService userService;
 
+    // constructor injects profileService and userService
     public ProfileController(ProfileService profileService, UserService userService) {
         this.profileService = profileService;
         this.userService = userService;
     }
 
+    // Gets the current users profile
     @GetMapping
     public Profile getProfile(Principal principal){
         String userName = principal.getName();
@@ -40,6 +43,7 @@ public class ProfileController {
         return profile;
     }
 
+    // Updates the current users profile
     @PutMapping
     public Profile updateProfile(@RequestBody Profile profile, Principal principal){
         String userName = principal.getName();

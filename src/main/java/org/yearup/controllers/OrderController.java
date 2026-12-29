@@ -24,16 +24,20 @@ import java.security.Principal;
 @PreAuthorize("isAuthenticated()")
 public class OrderController {
 
+    // 3 private fields
     private OrderService orderService;
     private UserService userService;
     private ShoppingCartService shoppingCartService;
 
+    // Constructor injects orderService, userService, and shoppingCartService
     public OrderController(OrderService orderService, UserService userService, ShoppingCartService shoppingCartService) {
         this.orderService = orderService;
         this.userService = userService;
         this.shoppingCartService = shoppingCartService;
     }
 
+    // Creates a new order and order line items from current users cart
+    // Clears the cart after creating the order
     @Transactional
     @PostMapping
     public ResponseEntity<Order> createOrder(Principal principal){

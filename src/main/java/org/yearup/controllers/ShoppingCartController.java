@@ -24,7 +24,7 @@ public class ShoppingCartController
     private UserService userService;
     private ProductService productService;
 
-    // Constructor injects shoppingCartService and userService
+    // Constructor injects shoppingCartService, userService, and productService
     public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService, ProductService productService) {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
@@ -45,6 +45,7 @@ public class ShoppingCartController
         return shoppingCartService.getByUserId(userId);
     }
 
+    // Adds a product to the cart
     @PostMapping("/products/{productId}")
     public ResponseEntity<ShoppingCart> addToCart(@PathVariable int productId, Principal principal){
         String userName = principal.getName();
@@ -56,6 +57,7 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(getCart(principal));
     }
 
+    // Updates the quantity of a cart item
     @PutMapping("/products/{productId}")
     public ResponseEntity<ShoppingCart> updateCartItem(@PathVariable int productId, @RequestBody ShoppingCartItem shoppingCartItem,Principal principal){
         String userName = principal.getName();
@@ -74,6 +76,7 @@ public class ShoppingCartController
     }
 
 
+    // Empties the cart to start new
     @Transactional
     @DeleteMapping
     public ResponseEntity<ShoppingCart> deleteCart(Principal principal){

@@ -31,6 +31,7 @@ public class ShoppingCartService
         List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
         Map<Integer, ShoppingCartItem> items = new HashMap<>();
 
+        // Creates ShoppingCartItems from the found CartItems
         cartItems.forEach(cartItem -> {
                     ShoppingCartItem item = new ShoppingCartItem();
 
@@ -40,12 +41,14 @@ public class ShoppingCartService
                     items.put(cartItem.getProductId(), item);
                 });
 
+        // Creates a shopping cart and adds the ShoppingCartItems
         ShoppingCart cart = new ShoppingCart();
         cart.setItems(items);
 
         return cart;
     }
 
+    // Adds a new item to the cart, existing items have their quantity increased
     public CartItem add(int productId, int userId){
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
@@ -67,6 +70,7 @@ public class ShoppingCartService
         return shoppingCartRepository.save(cartItem);
     }
 
+    // Updates the quantity of an existing cart item
     public CartItem update(ShoppingCartItem shoppingCartItem, int userId, int productId){
 
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
