@@ -2,6 +2,7 @@ package org.yearup.models;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -33,14 +34,14 @@ public class Order {
     private String zip;
 
     @Column(name = "shipping_amount")
-    private int shippingAmount;
+    private BigDecimal shippingAmount;
 
     // Empty Constructor
     public Order() {
     }
 
     // Constructor with 8 parameters
-    public Order(int orderId, int userId, LocalDateTime date, String address, String city, String state, String zip, int shippingAmount) {
+    public Order(int orderId, int userId, LocalDateTime date, String address, String city, String state, String zip, BigDecimal shippingAmount) {
         this.orderId = orderId;
         this.userId = userId;
         this.date = date;
@@ -101,9 +102,9 @@ public class Order {
         return this;
     }
 
-    public int getShippingAmount() {return shippingAmount;}
+    public BigDecimal getShippingAmount() {return shippingAmount;}
 
-    public Order setShippingAmount(int shippingAmount) {
+    public Order setShippingAmount(BigDecimal shippingAmount) {
         this.shippingAmount = shippingAmount;
         return this;
     }
