@@ -15,19 +15,17 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final OrderLineItemRepository orderLineItemRepository;
-    private final ShoppingCartService shoppingCartService;
     private final ProfileService profileService;
 
-    public OrderService(OrderRepository orderRepository, ShoppingCartService shoppingCartService,
-                        ProfileService profileService, OrderLineItemRepository orderLineItemRepository) {
+    public OrderService(OrderRepository orderRepository, ProfileService profileService,
+                        OrderLineItemRepository orderLineItemRepository) {
 
         this.orderRepository = orderRepository;
-        this.shoppingCartService = shoppingCartService;
         this.profileService = profileService;
         this.orderLineItemRepository = orderLineItemRepository;
     }
 
-    public Order create(int userId){
+    public Order create(int userId, ShoppingCart cart){
 
         LocalDateTime date = LocalDateTime.now();
 
@@ -37,7 +35,6 @@ public class OrderService {
         String state = profile.getState();
         String zip = profile.getZip();
 
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
         BigDecimal cartTotal = cart.getTotal();
         BigDecimal shippingFee = cartTotal.divide(new BigDecimal("10"), 2, RoundingMode.HALF_UP);
         BigDecimal shippingAmount = cartTotal.add(shippingFee);
@@ -57,8 +54,6 @@ public class OrderService {
             orderItem.setDiscount(item.getDiscountPercent());
             orderLineItemRepository.save(orderItem);
         });
-
-        shoppingCartService.delete(userId);
 
         return order;
     }
