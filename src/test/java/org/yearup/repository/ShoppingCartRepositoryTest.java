@@ -35,7 +35,7 @@ public class ShoppingCartRepositoryTest {
     }
 
     @Test
-    public void findByUserIdAndProductId(){
+    public void findByUserIdAndProductId_ShouldReturn_CorrectCartItem(){
         // Arrange
         int userId = 1;
         int productId = 2;
