@@ -108,10 +108,12 @@ public class CategoriesController
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
         // delete the category by id and return status 204 No Content
-        if (categoryService.getById(id) == null) {
+        boolean deleted = categoryService.delete(id);
+
+        if (!deleted) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
-        categoryService.delete(id);
+
         return ResponseEntity.noContent().build();
     }
 }
