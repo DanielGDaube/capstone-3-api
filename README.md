@@ -159,6 +159,8 @@ items would still be their when they logged back in.
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
+- Stack Overflow: <https://stackoverflow.com/questions>
+- CodeJava: <https://www.codejava.net/>
 
 ## Author
 
